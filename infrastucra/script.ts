@@ -30,11 +30,6 @@ function getFormElements() {
 
 const { form, email, password, remember, message } = getFormElements();
 
-/* тестовые данные */
-
-const correctEmail = "test@test.com";
-const correctPassword = "12345678";
-
 /* Собщения */
 
 function showMessage(text: string, color: string): void {
@@ -48,13 +43,11 @@ const clearMessage = () => {
 
 /* Валидация данных */
 
-function validateEmail() {
-  return email.validity.valid;
-}
-
-function validatePassword() {
-  return password.value.length >= 8;
-}
+import {
+  validateEmail,
+  validatePassword,
+  checkCredentials,
+} from "./validation";
 
 function getLoginData(): LoginData {
   return {
@@ -62,10 +55,6 @@ function getLoginData(): LoginData {
     password: password.value,
     remember: remember.checked,
   };
-}
-
-function checkCredentials() {
-  return email.value === correctEmail && password.value === correctPassword;
 }
 
 /* Сохранение сессии */
@@ -105,19 +94,21 @@ function loadSession() {
 function login(event: SubmitEvent): void {
   event.preventDefault();
 
-  if (!validateEmail()) {
+  const data = getLoginData();
+
+  if (!validateEmail(email)) {
     showMessage("Введите корректную почту", "#cc0000");
     email.focus();
     return;
   }
 
-  if (!validatePassword()) {
+  if (!validatePassword(data.password)) {
     showMessage("Пароль должен содержать минимум 8 символов", "#cc0000");
     password.focus();
     return;
   }
 
-  if (checkCredentials()) {
+  if (checkCredentials(data.email, data.password)) {
     showMessage("Вход выполнен успешно", "#008000");
     saveSession();
   } else {
