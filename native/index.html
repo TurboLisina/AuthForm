@@ -12,15 +12,26 @@
         <h1>Форма авторизации</h1>
     </header>
     <main>
-        <form>
-            <h2>Вход в аккаунт</h2>
+        <form aria-labelledby="login-title">
+            <h2 id="login-title">Вход в аккаунт</h2>
+            <button type="button">Войти через Google</button>
+            <button type="button">Войти через GitHub</button>
             <label for="email">Электронная почта</label>
             <input type="email" id="email" name="email"
-                placeholder="Введите почту" required>
+                placeholder="Введите почту" 
+                autocomplete="username" required>
             
             <label for="password">Пароль</label>
             <input type="password" id="password" name="password"
-                placeholder="Введите пароль" required>
+                placeholder="Введите пароль"
+                autocomplete="current-password" required>
+            <label>
+                <input type="checkbox" id="remember" name="remember">
+                Запомнить меня
+            
+            <button type="submit">Войти</button>
+            </label>
+        <p id="message" aria-live="polite"></p>
         </form>
     </main>
 
