@@ -38,5 +38,6 @@
         "moduleDetection": "force",
         "skipLibCheck": true,
         "noEmit": true
-    }
+    },
+    "include": ["**/*.ts", "**/*.tsx"]
 }

@@ -8,7 +8,7 @@ export default defineConfig([
         ignores: ["dist/", "node_modules/"],
     },
     {
-        files: ["**/*.{js,ts}"],
+        files: ["**/*.{js,ts,tsx}"],
         extends: [js.configs.recommended, tseslint.configs.recommended],
         languageOptions: {
             globals: globals.browser,
