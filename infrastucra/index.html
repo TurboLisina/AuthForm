@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в аккаунт</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1 id="login-title">Вход в аккаунт</h1>
+    </header>
+    <main>
+        <form aria-labelledby="login-title" novalidate>
+            <button type="button"class="social-button">Войти через Google</button>
+            <button type="button"class="social-button">Войти через GitHub</button>
+            <label for="email">Электронная почта</label>
+            <input type="email" id="email" name="email"
+                placeholder="Введите почту" 
+                autocomplete="username" required>
+            
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password"
+                placeholder="Введите пароль"
+                autocomplete="current-password" required>
+            <label>
+                <input type="checkbox" id="remember" name="remember">
+                Запомнить меня
+            
+            </label>
+            <button type="submit">Войти</button>
+
+            <p id="message" aria-live="polite"></p>
+        </form>
+    </main>
+
+        <footer>
+            <p>Помогите...</p>
+        </footer>
+</body>
+</html>
