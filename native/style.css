@@ -1,22 +1,51 @@
+/*Общий стиль*/
+
 * {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #ffffff;
     color: #000000;
 }
+
+/*Расположение элементов страницы*/
+
 header {
     background-color: #ffffff;
     padding: 20px;
     text-align: center;
 }
 
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 30px;
+}
+
 footer {
     padding: 20px;
     text-align: center;
 }
+
+/*Заголовки и текст*/
+
+h1 {
+    font-size: 24px;
+    margin: 0;
+}
+
+footer p {
+    font-size: 14px;
+    margin: 0;
+    color: #555555;
+}
+
+/*Форма авторизации*/
+
 form {
     display: flex;
     flex-direction: column;
@@ -29,20 +58,38 @@ form {
     border-radius: 12px;
     animation: appear 0.5s;
 }
-main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px;
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
 }
+
+#message {
+    font-size: 14px;
+    text-align: center;
+    margin: 0;
+}
+
+/* Поля ввода*/
+
 input[type="email"],
 input[type="password"] {
+    width: 100%;
     padding: 12px;
     font-size: 16px;
     border: 1px solid #cccccc;
     border-radius: 6px;
     background-color: #ffffff;
+    transition: border-color 0.3s;
 }
+
+input[type="checkbox"] {
+    accent-color: #0a66c2;
+    cursor: pointer;
+}
+
+/* Кнопки */
 button {
     padding: 12px;
     font-size: 16px;
@@ -58,20 +105,14 @@ button[type="submit"] {
     color: #ffffff;
     border: none;
 }
-label {
-    font-size: 14px;
-    font-weight: 500;
-    color: #333333;
-}
+
 .social-button {
     border-radius: 24px;
     font-weight: 600;
 }
-#message {
-    font-size: 14px;
-    text-align: center;
-    margin: 0;
-}
+
+/* Псевдоклассы */
+
 button:hover {
     background-color: #eeeeee;
 }
@@ -93,6 +134,9 @@ input:focus-visible {
     outline: 2px solid #0a66c2;
     outline-offset: 3px;
 }
+
+/* Анимация появления формы */
+
 @keyframes appear {
     from {
         opacity: 0;
@@ -104,6 +148,9 @@ input:focus-visible {
         transform: translateY(0);
     }
 }
+
+/* Адаптация под мобилки */
+
 @media (max-width: 480px) {
     main {
         padding: 15px;
@@ -117,11 +164,8 @@ input:focus-visible {
     h1 {
         font-size: 20px;
     }
-
-    h2 {
-        font-size: 22px;
-    }
 }
+/* Отключение анимаций для доступности */
 @media (prefers-reduced-motion: reduce) {
     form {
         animation: none;
