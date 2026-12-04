@@ -1,0 +1,181 @@
+/*Общий стиль*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/*Расположение элементов страницы*/
+
+header {
+    background-color: #ffffff;
+    padding: 20px;
+    text-align: center;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 30px;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+}
+
+/*Заголовки и текст*/
+
+h1 {
+    font-size: 24px;
+    margin: 0;
+}
+
+footer p {
+    font-size: 14px;
+    margin: 0;
+    color: #555555;
+}
+
+/*Форма авторизации*/
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 400px;
+    max-width: 100%;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    animation: appear 0.5s;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
+}
+
+#message {
+    font-size: 14px;
+    text-align: center;
+    margin: 0;
+}
+
+/* Поля ввода*/
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background-color: #ffffff;
+    transition: border-color 0.3s;
+}
+
+input[type="checkbox"] {
+    accent-color: #0a66c2;
+    cursor: pointer;
+}
+
+/* Кнопки */
+button {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #000000;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+button[type="submit"] {
+    background-color: #0a66c2;
+    color: #ffffff;
+    border: none;
+}
+
+.social-button {
+    border-radius: 24px;
+    font-weight: 600;
+}
+
+/* Псевдоклассы */
+
+button:hover {
+    background-color: #eeeeee;
+}
+
+button[type="submit"]:hover {
+    background-color: #084f96;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+input:focus {
+    border-color: #0a66c2;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #0a66c2;
+    outline-offset: 3px;
+}
+
+/* Анимация появления формы */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптация под мобилки */
+
+@media (max-width: 480px) {
+    main {
+        padding: 15px;
+    }
+
+    form {
+        width: 100%;
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+}
+/* Отключение анимаций для доступности */
+@media (prefers-reduced-motion: reduce) {
+    form {
+        animation: none;
+    }
+
+    button, input {
+        transition: none;
+    }
+
+    button:active {
+        transform: none;
+    }
+}
