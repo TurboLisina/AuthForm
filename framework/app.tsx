@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import { validateEmail, validatePassword, checkCredentials } from "./validation";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import LoginForm from "./components/LoginForm";
 
 export default function App() {
     const [email, setEmail] = useState("");
@@ -76,69 +79,27 @@ export default function App() {
 
     return (
         <>
-            <header>
-                <h1 id="login-title">Вход в аккаунт</h1>
-            </header>
+            <Header />
 
-            <main>
-                <form aria-labelledby="login-title" noValidate onSubmit={login}>
-                    <button type="button" className="social-button">
-                        Войти через Google
-                    </button>
+            <LoginForm
+                email={email}
+                password={password}
+                remember={remember}
+                message={message}
+                color={color}
+                onEmailChange={(value) => {
+                    setEmail(value);
+                    setMessage("");
+                }}
+                onPasswordChange={(value) => {
+                    setPassword(value);
+                    setMessage("");
+                }}
+                onRememberChange={setRemember}
+                onSubmit={login}
+            />
 
-                    <button type="button" className="social-button">
-                        Войти через GitHub
-                    </button>
-
-                    <label htmlFor="email">Электронная почта</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        autoComplete="username"
-                        value={email}
-                        onChange={(event) => {
-                            setEmail(event.target.value);
-                            setMessage("");
-                        }}
-                        required
-                    />
-
-                    <label htmlFor="password">Пароль</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        autoComplete="current-password"
-                        value={password}
-                        onChange={(event) => {
-                            setPassword(event.target.value);
-                            setMessage("");
-                        }}
-                        required
-                    />
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            id="remember"
-                            checked={remember}
-                            onChange={(event) => setRemember(event.target.checked)}
-                        />
-                        Запомнить меня
-                    </label>
-
-                    <button type="submit">Войти</button>
-
-                    <p id="message" aria-live="polite" style={{ color: color }}>
-                        {message}
-                    </p>
-                </form>
-            </main>
-
-            <footer>
-                <p>Помогите с реактом..</p>
-            </footer>
+            <Footer />
         </>
     );
 }
