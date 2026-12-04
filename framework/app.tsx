@@ -4,13 +4,13 @@ import { validateEmail, validatePassword, checkCredentials } from "./validation"
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import LoginForm from "./components/LoginForm";
+import { useLoginStore } from "./store";
 
 export default function App() {
-    const [email, setEmail] = useState("");
+    const { email, remember, message, color, setEmail, setRemember, setMessage, setColor } =
+        useLoginStore();
+
     const [password, setPassword] = useState("");
-    const [remember, setRemember] = useState(false);
-    const [message, setMessage] = useState("");
-    const [color, setColor] = useState("");
 
     function showMessage(text: string, color: string): void {
         setMessage(text);
@@ -75,7 +75,7 @@ export default function App() {
 
         setMessage("Сессия восстановлена");
         setColor("#008000");
-    }, []);
+    }, [setEmail, setRemember, setMessage, setColor]);
 
     return (
         <>
